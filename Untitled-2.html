@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora Simples</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        width: 350px;
+        text-align: center;
+    }
+
+    h1 {
+        margin-bottom: 20px;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 10px;
+        border: none;
+        border-radius: 8px;
+        background: #667eea;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #4c5fd5;
+    }
+
+    #resultado {
+        margin-top: 20px;
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    .erro {
+        color: red;
+    }
+
+    .sucesso {
+        color: green;
+    }
+
+    .info {
+        font-size: 14px;
+        margin-bottom: 10px;
+        color: #555;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🧮 Calculadora</h1>
+
+    <div class="info">
+        1 = Soma | 2 = Subtração <br>
+        3 = Divisão | 4 = Multiplicação
+    </div>
+
+    <input type="number" id="num1" placeholder="Digite o 1º número">
+    <input type="number" id="num2" placeholder="Digite o 2º número">
+    <input type="number" id="operacao" placeholder="Digite a operação (1 a 4)">
+
+    <button onclick="calcular()">Calcular</button>
+
+    <div id="resultado"></div>
+</div>
+
+<script>
+function calcular() {
+    let n1 = parseFloat(document.getElementById("num1").value);
+    let n2 = parseFloat(document.getElementById("num2").value);
+    let op = parseInt(document.getElementById("operacao").value);
+    let resultado = document.getElementById("resultado");
+
+    if (isNaN(n1) || isNaN(n2) || isNaN(op)) {
+        resultado.innerHTML = "⚠️ Preencha todos os campos!";
+        resultado.className = "erro";
+        return;
+    }
+
+    let res;
+
+    switch(op) {
+        case 1:
+            res = n1 + n2;
+            resultado.innerHTML = `Resultado: ${res} (Soma)`;
+            resultado.className = "sucesso";
+            break;
+
+        case 2:
+            res = n1 - n2;
+            resultado.innerHTML = `Resultado: ${res} (Subtração)`;
+            resultado.className = "sucesso";
+            break;
+
+        case 3:
+            if (n2 === 0) {
+                resultado.innerHTML = "❌ Não é possível dividir por zero!";
+                resultado.className = "erro";
+                return;
+            }
+            res = n1 / n2;
+            resultado.innerHTML = `Resultado: ${res.toFixed(2)} (Divisão)`;
+            resultado.className = "sucesso";
+            break;
+
+        case 4:
+            res = n1 * n2;
+            resultado.innerHTML = `Resultado: ${res} (Multiplicação)`;
+            resultado.className = "sucesso";
+            break;
+
+        default:
+            resultado.innerHTML = "❌ Operação inválida! Use 1 a 4.";
+            resultado.className = "erro";
+    }
+}
+</script>
+
+</body>
+</html>

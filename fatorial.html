@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Fatorial</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        background: linear-gradient(135deg, #ff7e5f, #feb47b);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        width: 350px;
+        text-align: center;
+    }
+
+    h1 {
+        margin-bottom: 20px;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        background: #ff7e5f;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #e85a3f;
+    }
+
+    #resultado {
+        margin-top: 20px;
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    .erro {
+        color: red;
+    }
+
+    .sucesso {
+        color: green;
+    }
+
+    .info {
+        font-size: 14px;
+        color: #555;
+        margin-bottom: 10px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>📊 Fatorial</h1>
+
+    <div class="info">
+        Digite um número de 0 até 20
+    </div>
+
+    <input type="number" id="numero" placeholder="Digite um número">
+
+    <button onclick="calcularFatorial()">Calcular</button>
+
+    <div id="resultado"></div>
+</div>
+
+<script>
+function calcularFatorial() {
+    let n = parseInt(document.getElementById("numero").value);
+    let resultado = document.getElementById("resultado");
+
+    if (isNaN(n)) {
+        resultado.innerHTML = "⚠️ Digite um número válido!";
+        resultado.className = "erro";
+        return;
+    }
+
+    if (n < 0) {
+        resultado.innerHTML = "❌ Número não pode ser negativo!";
+        resultado.className = "erro";
+        return;
+    }
+
+    if (n > 20) {
+        resultado.innerHTML = "❌ Máximo permitido é 20!";
+        resultado.className = "erro";
+        return;
+    }
+
+    let fatorial = 1;
+
+    for (let i = 1; i <= n; i++) {
+        fatorial *= i;
+    }
+
+    resultado.innerHTML = `Resultado: ${n}! = ${fatorial}`;
+    resultado.className = "sucesso";
+}
+</script>
+
+</body>
+</html>
